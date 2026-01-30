@@ -1,0 +1,13 @@
+Error from server (Forbidden): pods "web-app-7d4f8b9c5-x2k9p" is forbidden: User "system:serviceaccount:default:default" cannot get resource "pods" in API group "" in the namespace "production"
+
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Warning  Failed     2m (x3 over 5m)    kubelet            Error: ImagePullBackOff
+  Normal   Pulling    90s (x4 over 6m)   kubelet            Pulling image "myregistry.io/app:v1.2.3"
+  Warning  Failed     90s (x4 over 6m)   kubelet            Failed to pull image "myregistry.io/app:v1.2.3": rpc error: code = Unknown desc = Error response from daemon: unauthorized: authentication required
+  Warning  Failed     90s (x4 over 6m)   kubelet            Error: ErrImagePull
+  Normal   BackOff    62s (x5 over 5m)   kubelet            Back-off pulling image "myregistry.io/app:v1.2.3"
+
+Pod status: CrashLoopBackOff
+Restart count: 5

@@ -1,0 +1,23 @@
+JavaScript/Node.js-specific analysis guidelines:
+
+- Stack traces show most recent call at top
+- Common JS/Node errors:
+  - ReferenceError: Variable not defined, check spelling and scope
+  - TypeError: undefined is not a function/object, check null/undefined values
+  - SyntaxError: Parse error, check for missing brackets, commas, semicolons
+  - Error: Cannot find module: Missing npm package or wrong path
+  - ENOENT: File/directory not found
+  - ECONNREFUSED: Cannot connect to server/database
+  - ETIMEDOUT: Network timeout
+
+- Check for:
+  - Missing await on async functions
+  - Callback vs Promise confusion
+  - this binding issues
+  - Module resolution (ESM vs CommonJS)
+  - Node version compatibility
+  - Missing dependencies in package.json
+
+- Common patterns:
+  - UnhandledPromiseRejection: Missing .catch() or try/catch
+  - MaxListenersExceeded: Memory leak from event listeners

@@ -1,0 +1,8 @@
+CONCISE MODE: Keep your response brief and focused.
+
+- Plain-English Explanation: 1-2 sentences maximum
+- Likely Root Cause: 1-2 sentences, most probable cause only
+- Suggested Fixes: Top 3 fixes maximum, one line each
+- Helpful References: Skip unless critical, 1-2 references maximum
+
+No lengthy explanations. Be direct. Prioritize actionable information.

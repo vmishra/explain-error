@@ -1,0 +1,22 @@
+Go-specific analysis guidelines:
+
+- Panic stack traces show goroutine information
+- Common Go errors:
+  - panic: runtime error: invalid memory address or nil pointer dereference
+  - panic: index out of range
+  - fatal error: concurrent map writes
+  - context deadline exceeded
+  - connection refused
+
+- Check for:
+  - Nil pointer dereference (check error returns)
+  - Missing error handling (err != nil checks)
+  - Race conditions (run with -race flag)
+  - Channel deadlocks
+  - Context cancellation
+  - Goroutine leaks
+
+- Common patterns:
+  - "panic: send on closed channel": Check channel lifecycle
+  - "fatal error: all goroutines are asleep": Deadlock, check channel operations
+  - Module/dependency issues: go mod tidy, check go.sum

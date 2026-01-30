@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/app/main.py", line 45, in <module>
+    result = process_user_data(user_id)
+  File "/app/services/user.py", line 123, in process_user_data
+    user = db.get_user(user_id)
+  File "/app/database/queries.py", line 67, in get_user
+    return session.query(User).filter_by(id=user_id).first()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2673, in first
+    return self.limit(1).one_or_none()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2745, in one_or_none
+    return self._iter().one_or_none()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/result.py", line 487, in one_or_none
+    return self._only_one_row(False, False, False)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/result.py", line 483, in _only_one_row
+    row = self._fetchone_impl()
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)

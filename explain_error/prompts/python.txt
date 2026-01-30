@@ -1,0 +1,21 @@
+Python-specific analysis guidelines:
+
+- Traceback reads bottom-to-top: the actual error is at the bottom
+- Common Python errors:
+  - ImportError/ModuleNotFoundError: Missing package or wrong virtual environment
+  - AttributeError: Typo in attribute name or None where object expected
+  - TypeError: Wrong type passed to function, often None or wrong number of arguments
+  - KeyError: Dictionary key doesn't exist, check for typos or missing data
+  - IndexError: List/tuple index out of range, often off-by-one errors
+  - ValueError: Right type but wrong value (e.g., converting invalid string to int)
+  - FileNotFoundError: Path issues, check relative vs absolute paths
+  - RecursionError: Infinite recursion, check base cases
+
+- Check for:
+  - Virtual environment issues (wrong env activated)
+  - Missing __init__.py in packages
+  - Circular imports
+  - Async/await mismatches
+  - f-string syntax errors
+
+- Python version differences (2 vs 3, 3.8 vs 3.11 features)

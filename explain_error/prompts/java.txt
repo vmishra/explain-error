@@ -1,0 +1,25 @@
+Java/JVM-specific analysis guidelines:
+
+- Stack traces show most recent call at top
+- "Caused by" sections show the root cause - focus on the deepest one
+- Common Java errors:
+  - NullPointerException: Calling method on null, check initialization
+  - ClassNotFoundException: Missing JAR or wrong classpath
+  - NoSuchMethodError: Version mismatch between compiled and runtime classes
+  - OutOfMemoryError: Heap space exhausted, check for memory leaks or increase heap
+  - StackOverflowError: Infinite recursion
+  - ClassCastException: Invalid type cast, check generics usage
+  - IllegalArgumentException: Invalid argument passed to method
+  - ConcurrentModificationException: Modifying collection while iterating
+
+- Check for:
+  - Dependency version conflicts (JAR hell)
+  - Missing Maven/Gradle dependencies
+  - Incorrect classpath configuration
+  - Thread safety issues
+  - Resource leaks (connections, streams)
+
+- JVM-specific:
+  - Check -Xmx/-Xms settings for memory errors
+  - GC logs for memory issues
+  - Thread dumps for deadlocks

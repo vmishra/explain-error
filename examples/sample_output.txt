@@ -1,0 +1,111 @@
+$ explain-error examples/python_error.log
+
+┌─────────────────────────────────┐
+│  Error Analysis [Python]        │
+└─────────────────────────────────┘
+
+What Happened
+
+  Your application attempted to connect to a PostgreSQL database but the
+  connection was refused. The SQLAlchemy ORM tried to execute a query to
+  fetch user data, but the underlying database connection failed.
+
+Likely Root Cause
+
+  Based on the log, it appears the PostgreSQL server at localhost:5432 is
+  either not running or not configured to accept TCP/IP connections. This
+  is a common issue when:
+
+  - The database service hasn't been started
+  - PostgreSQL is configured to only accept local socket connections
+  - A firewall is blocking port 5432
+  - The database is running on a different port
+
+Suggested Fixes
+
+  1. Check if PostgreSQL is running: sudo systemctl status postgresql
+  2. Start the service if stopped: sudo systemctl start postgresql
+  3. Verify PostgreSQL is listening on the correct port: sudo netstat -tlnp | grep 5432
+  4. Check pg_hba.conf allows connections from 127.0.0.1
+  5. Verify your connection string has the correct host and port
+
+Helpful References
+
+  - PostgreSQL documentation on server configuration
+  - SQLAlchemy connection pooling and error handling
+  - psycopg2 connection troubleshooting guide
+
+Confidence: high
+
+
+================================================================================
+
+$ explain-error examples/java_error.log --concise
+
+┌─────────────────────────────────┐
+│  Error Analysis [Java/JVM]      │
+└─────────────────────────────────┘
+
+What Happened
+
+  NullPointerException when calling String.length() on a null string in
+  UserService.validateInput().
+
+Likely Root Cause
+
+  The "str" parameter passed to validateInput() is null. Missing null
+  check before calling methods on the string.
+
+Suggested Fixes
+
+  1. Add null check: if (str != null) before calling str.length()
+  2. Use Objects.requireNonNull() for explicit validation
+  3. Check the caller (processUser) to ensure it passes valid input
+
+Confidence: high
+
+
+================================================================================
+
+$ kubectl logs web-app | explain-error --format markdown
+
+# Error Analysis
+
+**Detected Language:** Unknown (kubernetes)
+
+## What Happened
+
+The Kubernetes pod failed to start due to image pull authentication failure.
+The container runtime cannot pull the image from the private registry.
+
+## Likely Root Cause
+
+The cluster doesn't have credentials configured for the private registry
+`myregistry.io`. This results in an "unauthorized" error when trying to
+pull the container image.
+
+## Suggested Fixes
+
+1. Create a docker-registry secret with your credentials:
+   ```
+   kubectl create secret docker-registry regcred \
+     --docker-server=myregistry.io \
+     --docker-username=<username> \
+     --docker-password=<password>
+   ```
+
+2. Add the secret to your pod spec or service account:
+   ```yaml
+   imagePullSecrets:
+     - name: regcred
+   ```
+
+3. Verify the image tag `v1.2.3` exists in the registry
+
+## Helpful References
+
+- Kubernetes documentation on private registries
+- Docker registry authentication configuration
+
+---
+*Confidence: high*
